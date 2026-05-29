@@ -1,0 +1,90 @@
+    # Morse Code Encoder & Decoder
+    # Save this as: morse_converter.py
+
+    # Custom Morse Dictionary
+i = 2
+
+while i == 2:
+    morse_dict = {
+        "A": "23",
+        "B": "22",
+        "C": "11",
+        "D": "25",
+        "E": "13",
+        "F": "24",
+        "G": "1",
+        "H": "9",
+        "I": "26",
+        "J": "10",
+        "K": "7",
+        "L": "2",
+        "M": "6",
+        "N": "3",
+        "O": "18",
+        "P": "21",
+        "Q": "14",
+        "R": "4",
+        "S": "20",
+        "T": "19",
+        "U": "15",
+        "V": "8",
+        "W": "16",
+        "X": "5",
+        "Y": "17",
+        "Z": "12"
+    }
+
+    # Reverse dictionary for decoding
+    reverse_morse_dict = {value: key for key, value in morse_dict.items()}
+
+
+    # Encode function
+    def encode_message(message):
+        encoded = []
+
+        for char in message.upper():
+            if char == " ":
+                encoded.append("/")  # Space between words
+            elif char in morse_dict:
+                encoded.append(morse_dict[char])
+
+        return " ".join(encoded)
+
+
+    # Decode function
+    def decode_message(code):
+        decoded = []
+
+        for item in code.split():
+            if item == "/":
+                decoded.append(" ")
+            elif item in reverse_morse_dict:
+                decoded.append(reverse_morse_dict[item])
+
+        return "".join(decoded)
+
+
+    # Main Program
+    print("=== Morse Encoder & Decoder ===")
+    print("1. Encode")
+    print("2. Decode")
+    print("3. Stop")
+
+    choice = ""
+    choice = input("Choose an option (1 or 2 or 3): ")
+
+    if choice == "1":
+        text = input("Enter text to encode: ")
+        print("Encoded:", encode_message(text))
+
+    elif choice == "2":
+        code = input("Enter code to decode: ")
+        print("Decoded:", decode_message(code))
+
+    elif choice == "3":
+
+        i = 1
+        print("stoped execution.")
+
+    else:
+        print("Invalid option.")
